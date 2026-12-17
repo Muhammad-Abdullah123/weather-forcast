@@ -1,0 +1,115 @@
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sunSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rainDrop {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+}
+
+@keyframes flashPulse {
+  0%, 82%, 100% {
+    opacity: 0.35;
+  }
+  88%, 94% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton-line,
+.skeleton-block {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.weather-anim-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.weather-anim-sun-rays {
+  transform-origin: center;
+  animation: sunSpin 26s linear infinite;
+}
+
+.weather-anim-rain {
+  animation: rainDrop 1.25s ease-in infinite;
+}
+
+.weather-anim-rain-delay {
+  animation: rainDrop 1.25s ease-in 0.45s infinite;
+}
+
+.weather-anim-flash {
+  animation: flashPulse 3.4s ease-in-out infinite;
+}
+
+.view-section.is-active {
+  animation: fadeInSlide 220ms var(--ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

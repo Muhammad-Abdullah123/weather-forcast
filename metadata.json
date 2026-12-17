@@ -1,0 +1,6 @@
+{
+  "name": "ATMOSPHERE",
+  "description": "Atmospheric Weather Intelligence Dashboard powered by Open-Meteo REST API, Chart.js analytics, and adaptive Dark, Light, and OLED themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

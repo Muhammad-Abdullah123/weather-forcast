@@ -1,0 +1,178 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition:
+    background-color var(--duration-theme) var(--ease-smooth),
+    color var(--duration-theme) var(--ease-smooth);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html[data-theme='oled'] .ambient-backdrop {
+  opacity: 0.22;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(110px);
+  opacity: 0.2;
+}
+
+.ambient-orb-primary {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  right: -80px;
+  background: var(--accent);
+}
+
+.ambient-orb-secondary {
+  width: 480px;
+  height: 480px;
+  bottom: -160px;
+  left: -120px;
+  background: var(--accent-secondary);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 14px 24px 44px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.view-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 4-Column Reference Bento Grid vs Flexbox Layout Mode */
+html[data-layout='grid'] .bento-four-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+html[data-layout='flex'] .bento-four-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+}
+
+html[data-layout='flex'] .bento-four-grid > .bento-card {
+  flex: 1 1 285px;
+}
+
+.bento-four-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Metrics 2x3 Tile Grid vs Flex */
+html[data-layout='grid'] .details-items-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-layout='flex'] .details-items-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[data-layout='flex'] .detail-tile {
+  flex: 1 1 128px;
+}
+
+.app-footer {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 14px 24px 26px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: center;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="atmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#070D1C" />
+  <circle cx="16" cy="16" r="11" fill="none" stroke="url(#atmGrad)" stroke-width="1.8" />
+  <path d="M9.5 19.2c0-2.9 2.3-5.2 5.2-5.2 2.2 0 4 1.3 4.9 3.2a3.4 3.4 0 0 1 2.5 3.3c0 1.9-1.5 3.4-3.4 3.4h-6.4a2.9 2.9 0 0 1-2.8-2.9Z" fill="url(#atmGrad)" />
+  <circle cx="20.2" cy="11.2" r="2" fill="#00D4FF" />
+</svg>
